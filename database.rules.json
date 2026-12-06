@@ -1,0 +1,88 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "djLatino": {
+      ".read": false,
+      ".write": false,
+      "admins": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid"
+        }
+      },
+      "orders": {
+        ".read": "auth != null && root.child('djLatino').child('admins').child(auth.uid).val() === true",
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          "$id": {
+            ".write": "(auth != null && root.child('djLatino').child('admins').child(auth.uid).val() === true) || (auth != null && auth.uid === $uid && newData.exists() && ((!data.exists() && newData.child('status').val() === 'pending' && newData.child('uid').val() === auth.uid && newData.child('id').val() === $id && newData.child('email').val() === auth.token.email && !newData.child('tickets').exists() && !newData.child('notification').exists() && !newData.child('receiptData').exists() && root.child('djLatino').child('events').child(newData.child('eventId').val()).child('active').val() === true && newData.child('total').val() === newData.child('quantity').val() * root.child('djLatino').child('events').child(newData.child('eventId').val()).child('price').val()) || (data.exists() && (data.child('status').val() === 'pending' || data.child('status').val() === 'rejected') && newData.child('status').val() === 'review' && newData.child('id').val() === data.child('id').val() && newData.child('uid').val() === data.child('uid').val() && newData.child('eventId').val() === data.child('eventId').val() && newData.child('customerName').val() === data.child('customerName').val() && newData.child('email').val() === data.child('email').val() && newData.child('phone').val() === data.child('phone').val() && newData.child('quantity').val() === data.child('quantity').val() && newData.child('total').val() === data.child('total').val() && newData.child('createdAt').val() === data.child('createdAt').val() && !newData.child('tickets').exists() && !newData.child('notification').exists() && newData.child('receiptData').isString())))",
+            ".validate": "newData.hasChildren(['id','uid','eventId','customerName','email','phone','quantity','total','createdAt','status'])",
+            "id": {
+              ".validate": "newData.isString() && newData.val().length <= 250"
+            },
+            "uid": {
+              ".validate": "newData.isString() && newData.val().length <= 250"
+            },
+            "eventId": {
+              ".validate": "newData.isString() && newData.val().length <= 250"
+            },
+            "customerName": {
+              ".validate": "newData.isString() && newData.val().length <= 250"
+            },
+            "email": {
+              ".validate": "newData.isString() && newData.val().length <= 250"
+            },
+            "phone": {
+              ".validate": "newData.isString() && newData.val().length <= 250"
+            },
+            "createdAt": {
+              ".validate": "newData.isString() && newData.val().length <= 250"
+            },
+            "receiptName": {
+              ".validate": "newData.isString() && newData.val().length <= 250"
+            },
+            "receiptAt": {
+              ".validate": "newData.isString() && newData.val().length <= 250"
+            },
+            "paidAt": {
+              ".validate": "newData.isString() && newData.val().length <= 250"
+            },
+            "quantity": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5 && newData.val() % 1 === 0"
+            },
+            "total": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "status": {
+              ".validate": "newData.val() === 'pending' || newData.val() === 'review' || newData.val() === 'paid' || newData.val() === 'rejected'"
+            },
+            "receiptData": {
+              ".validate": "newData.isString() && newData.val().length <= 900000 && newData.val().beginsWith('data:image/jpeg;base64,')"
+            },
+            "tickets": {
+              ".validate": "auth != null && root.child('djLatino').child('admins').child(auth.uid).val() === true"
+            },
+            "notification": {
+              ".validate": "auth != null && root.child('djLatino').child('admins').child(auth.uid).val() === true"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "events": {
+        ".read": true,
+        ".write": "auth != null && root.child('djLatino').child('admins').child(auth.uid).val() === true"
+      },
+      "settings": {
+        ".read": true,
+        ".write": "auth != null && root.child('djLatino').child('admins').child(auth.uid).val() === true"
+      },
+      "content": {
+        ".read": true,
+        ".write": "auth != null && root.child('djLatino').child('admins').child(auth.uid).val() === true"
+      }
+    }
+  }
+}

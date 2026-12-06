@@ -1,0 +1,1 @@
+{"database":{"rules":"database.rules.json"},"hosting":{"public":".","ignore":["firebase.json","database.rules.json","README.md","**/.*","**/node_modules/**"],"headers":[{"source":"**","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]}]}}

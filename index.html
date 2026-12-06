@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DJ LATINO - Salsa, reguetón y eventos latinos.">
+  <title>DJ LATINO | Salsa & Reggaetón</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/public.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio"><span>DJ</span> LATINO<small>SALSA & REGGAETÓN</small></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+    <nav id="mainNav">
+      <a href="#inicio">Inicio</a><a href="#sobre">Sobre mí</a><a href="#eventos">Eventos</a>
+      <a href="#consultar">Mis entradas</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-red header-cta" href="#eventos">Comprar entradas</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">EL SONIDO DE LA FIESTA LATINA</p>
+        <h1>DJ <span>LATINO</span></h1>
+        <h2>SALSA <i>&</i> REGGAETÓN</h2>
+        <p class="hero-copy">Dos géneros. Una sola pasión.<br>La música que hace vibrar la noche.</p>
+        <div class="hero-actions"><a class="btn btn-red" href="#eventos">Ver próximos eventos</a><a class="btn btn-outline" href="#sobre">Conocer al DJ</a></div>
+      </div>
+      <div class="hero-tag">MÚSICA · ENERGÍA · BUENA VIBRA</div>
+    </section>
+
+    <section class="section genres">
+      <div class="section-heading"><p class="eyebrow">EL RITMO QUE NOS UNE</p><h2>Mis <span>especialidades</span></h2></div>
+      <div class="genre-grid">
+        <article class="genre-card"><b>♬</b><h3>Salsa</h3><p>Clásica, romántica y brava</p></article>
+        <article class="genre-card"><b>♫</b><h3>Reggaetón</h3><p>Old school y urbano actual</p></article>
+        <article class="genre-card"><b>♪</b><h3>Merengue</h3><p>Ritmo para no parar</p></article>
+        <article class="genre-card"><b>◉</b><h3>Bachata</h3><p>Romántica y moderna</p></article>
+        <article class="genre-card"><b>✦</b><h3>Latin Mix</h3><p>Mezclas para encender la pista</p></article>
+      </div>
+    </section>
+
+    <section class="section about" id="sobre">
+      <div class="about-photo"><div class="photo-placeholder">DJ<br><strong>LATINO</strong></div></div>
+      <div class="about-copy"><p class="eyebrow">DETRÁS DE LA MÚSICA</p><h2>Sobre <span>mí</span></h2>
+        <p>Soy DJ LATINO, apasionado por la música latina y por crear experiencias inolvidables. Mi especialidad es combinar salsa y reguetón con una selección musical que conecta generaciones y mantiene la pista encendida.</p>
+        <p class="script-line">Música, alegría y buena vibra.</p><a class="text-link" href="#contacto">Contratar al DJ →</a>
+      </div>
+    </section>
+
+    <section class="section events-section" id="eventos">
+      <div class="section-heading"><p class="eyebrow">NO TE QUEDES FUERA</p><h2>Próximos <span>eventos</span></h2><p>Elige tu fiesta y asegura tu entrada.</p></div>
+      <div class="event-grid" id="eventList"></div>
+    </section>
+
+    <section class="section ticket-lookup-section" id="consultar">
+      <div class="section-heading"><p class="eyebrow">TUS ENTRADAS, BAJO CONTROL</p><h2>Mis <span>entradas</span></h2><p>Todas tus compras quedan guardadas en tu cuenta.</p></div>
+      <div class="lookup-card">
+        <div id="myOrders" aria-live="polite"></div><form hidden id="lookupForm" class="lookup-form">
+          <label>Número de pedido<input name="orderId" required placeholder="Ej. 58392017"></label>
+          <label>Correo usado en la compra<input name="email" type="email" required placeholder="tu correo"></label>
+          <button class="btn btn-red" type="submit">Consultar pedido</button>
+        </form>
+        <div id="lookupResult" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="galeria">
+      <div class="section-heading"><p class="eyebrow">MOMENTOS QUE HACEN HISTORIA</p><h2>Galería de <span>eventos</span></h2></div>
+      <div class="gallery-grid"><div class="gallery-tile tile-one">NOCHE LATINA</div><div class="gallery-tile tile-two">SALSA NIGHT</div><div class="gallery-tile tile-three">REGGAETÓN</div><div class="gallery-tile tile-four">VIP PARTY</div></div><div id="aresAlbums" class="album-grid"></div>
+    </section>
+
+    <section class="contact-section" id="contacto"><p class="eyebrow">¿PREPARAMOS TU FIESTA?</p><h2>Tu evento merece <span>buena música</span></h2><p>Contrataciones, eventos privados y colaboraciones.</p>
+      <div class="social-links" id="socialButtons"><a id="whatsappLink" data-social="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a><a data-social="instagram" target="_blank" rel="noopener noreferrer">Instagram</a><a data-social="tiktok" target="_blank" rel="noopener noreferrer">TikTok</a><a data-social="youtube" target="_blank" rel="noopener noreferrer">YouTube</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#inicio"><span>DJ</span> LATINO<small>SALSA & REGGAETÓN</small></a><p>© <span id="year"></span> DJ LATINO. Todos los derechos reservados.</p><a href="admin/index.html">Acceso administrador</a></footer>
+
+  <dialog id="checkoutDialog" class="modal">
+    <form method="dialog" class="modal-close"><button aria-label="Cerrar">×</button></form>
+    <div id="checkoutContent"></div>
+  </dialog>
+  <dialog id="ticketDialog" class="modal ticket-modal">
+    <form method="dialog" class="modal-close"><button aria-label="Cerrar">×</button></form>
+    <div id="ticketContent"></div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/bootstrap.js"></script><script src="js/media.js"></script><script src="js/public-live.js"></script>
+<div style="text-align:center;padding:16px;color:#a0a0aa;font-size:12px;letter-spacing:1px">Developed by <strong style="color:#ef4444">ARES SYSTEM</strong> © 2026</div>
+<script src="js/social-editor.js"></script><script src="js/site-editor.js"></script><script src="js/albums.js"></script></body>
+</html>
